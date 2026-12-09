@@ -1,6 +1,7 @@
 package apis;
 
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.List;
 
@@ -14,7 +15,8 @@ import java.util.List;
 public class CompareProducts {
 
   /** Nutella, a well-known product that is definitely in the database. */
-  private static final String NUTELLA = "3017620422003";
+//  private static final String NUTELLA = "3017620422003";
+  private static final String NUTELLA = "042238302211";
 
   /** Coca-Cola, for comparison. */
   private static final String COCA_COLA = "5449000000996";
@@ -37,6 +39,9 @@ public class CompareProducts {
       System.out.println(b);
       System.out.println();
       System.out.println(compareSugar(a, b));
+
+      Path saveDir = Path.of("saveFiles");
+      client.saveResponseToFile(first, saveDir.resolve(first + ".json"));
     } catch (IOException e) {
       // A network problem, or a barcode that isn't in the database.
       System.out.println("Could not fetch the products: " + e.getMessage());
